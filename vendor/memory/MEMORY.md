@@ -1,0 +1,4 @@
+- [Mac user-local toolchain](mac-user-local-toolchain.md) — no Homebrew/admin; classifier blocks .zshrc edits and binary downloads; use scripts/env.sh and `clip` wrapper
+- [Video editor stack decision](claude-video-editor-stack.md) — MakeMyClip + HyperFrames + ffmpeg-skill chosen 2026-11-30, with rejected alternatives
+- [Reel-style skill](reel-style-skill.md) — cinematic talking-head shorts grammar from the Kallaway breakdown, built 2026-12-01
+- [Picture and sound stage](picture-sound-stage.md) — long-form polish scripts added 2026-12-03, gotchas

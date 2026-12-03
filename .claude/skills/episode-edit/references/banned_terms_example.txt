@@ -1,0 +1,25 @@
+# confidential / sensitive terms that must not appear in the final audio
+# One case-insensitive regex per line. The real list lives in projects/<slug>/edit/banned_terms.txt (never committed).
+# Shapes that come up on most calls:
+# member / customer counts
+\b\d+ (paying )?members
+# headcounts, capacity
+\b\d+ people
+# revenue, prices, deal sizes
+\$?\d{1,3}(,\d{3})+|\d+k\b
+# revenue metrics
+MRR|ARR|monthly recurring
+# funding details
+investor[s]? who|debt only
+# unannounced locations
+CityName|OtherCity
+# unannounced venues or businesses (add spelling variants whisper produces)
+VenueName|Venue ?Name
+# third parties named on the call
+FirstName|OtherFirstName
+# personal relationships
+business partner|girlfriend
+# codes, addresses, anything on a shared screen
+lockbox
+# unannounced dates and targets
+by (January|February|March)

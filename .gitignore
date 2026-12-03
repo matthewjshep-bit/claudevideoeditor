@@ -1,0 +1,20 @@
+# Media and per-episode work: too big for GitHub, and projects/ holds private call transcripts.
+# Back these up separately (external drive or cloud storage).
+raw/*
+!raw/.gitkeep
+projects/*
+!projects/.gitkeep
+exports/*
+!exports/.gitkeep
+
+# Machine state
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.hyperframes/
+.claude/settings.local.json
+
+# Secrets never live here (Pexels key goes in ~/.config/pexels/key)
+.env*
+*.key

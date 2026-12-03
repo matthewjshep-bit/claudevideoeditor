@@ -1,0 +1,5 @@
+#!/bin/sh
+# MakeMyClip editor CLI, pinned to Node 24 (the default Node here is 22).
+export PATH="$HOME/.local/node24/bin:$HOME/.local/bin:$PATH"
+export MAKEMYCLIP_WHISPER_MODEL="${MAKEMYCLIP_WHISPER_MODEL:-$HOME/models/ggml-base.en.bin}"
+exec npx -y @makemyclip/editor "$@"

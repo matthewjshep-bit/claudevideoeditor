@@ -1,0 +1,7 @@
+{
+  "name": "Shep Flips",
+  "colors": {"primary": "#16294a", "secondary": "#b8922e", "background": "#0f1c30", "text": "#ffffff", "muted": "#78838f", "accent": "#c9a227"},
+  "font": "Inter",
+  "logo": "assets/brand/shepflips-logo-light.png",
+  "caption": {"font": "Inter", "color": "#ffffff", "highlight": "#c9a227", "outline": "#0f1c30"}
+}

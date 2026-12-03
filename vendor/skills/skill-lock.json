@@ -1,0 +1,82 @@
+{
+  "version": 3,
+  "skills": {
+    "hyperframes": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.4",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "skillFolderHash": "a31985688895e55eb4fc8ff0e6e6a6fe19949455",
+      "pluginName": "core-skills",
+      "installedAt": "2026-12-01T04:34:16.576Z",
+      "updatedAt": "2026-12-01T04:34:16.576Z"
+    },
+    "hyperframes-cli": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.4",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "skillFolderHash": "fd67da0b16729ffa8f1ab59873b95c35b18570e7",
+      "pluginName": "core-skills",
+      "installedAt": "2026-12-01T04:34:16.578Z",
+      "updatedAt": "2026-12-01T04:34:16.578Z"
+    },
+    "hyperframes-registry": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.4",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "skillFolderHash": "36c5ff182a62d97203b7af84ace031a5b9ea02d6",
+      "pluginName": "core-skills",
+      "installedAt": "2026-12-01T04:34:16.578Z",
+      "updatedAt": "2026-12-01T04:34:16.578Z"
+    },
+    "media-use": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.4",
+      "skillPath": "skills/media-use/SKILL.md",
+      "skillFolderHash": "7d57520ae1271df6082064b172011955b74710eb",
+      "pluginName": "core-skills",
+      "installedAt": "2026-12-01T04:34:16.578Z",
+      "updatedAt": "2026-12-01T04:34:16.578Z"
+    },
+    "reverse-any-video": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.4",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "skillFolderHash": "b422f0ff8cc86b5cc77e5aa86a885a84b65f1a36",
+      "pluginName": "core-skills",
+      "installedAt": "2026-12-01T04:34:16.579Z",
+      "updatedAt": "2026-12-01T04:34:16.579Z"
+    },
+    "style-sampling": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.4",
+      "skillPath": "skills/style-sampling/SKILL.md",
+      "skillFolderHash": "b39844c8bb0852558573c17a8cf4ccb368b62a20",
+      "pluginName": "core-skills",
+      "installedAt": "2026-12-01T04:34:16.579Z",
+      "updatedAt": "2026-12-01T04:34:16.579Z"
+    },
+    "editor": {
+      "source": "MakeMyClip/editor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/MakeMyClip/editor.git",
+      "commit": "4299cd700cb193cfdcbb9f3effa1848b8e827052",
+      "skillPath": "SKILL.md",
+      "skillFolderHash": "4299cd700cb193cfdcbb9f3effa1848b8e827052",
+      "installedAt": "2026-12-01T04:34:19.332Z",
+      "updatedAt": "2026-12-01T04:34:19.332Z"
+    }
+  },
+  "dismissed": {}
+}
