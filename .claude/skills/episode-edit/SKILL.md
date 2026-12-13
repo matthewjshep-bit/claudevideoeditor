@@ -6,7 +6,7 @@ description: Turn a raw long-form conversation recording (Zoom call, interview, 
 # Episode edit: the house standard
 
 Input: one recording in `raw/`. Output: a value-first cut at 35 to 45 percent of the source runtime (a 40-minute call
-becomes 14 to 18 minutes), 4 to 7 shorts, thumbnails, description. Everything is verified by measurement, not by eye.
+becomes 14 to 18 minutes), 2 to 5 shorts that pass `docs/shorts-playbook.md`, thumbnails, description. Everything is verified by measurement, not by eye.
 Source toolchain and folder layout: the project `CLAUDE.md`. Scripts live in `scripts/`. Run `source scripts/env.sh` first.
 
 ## The scale: what stays and what goes
@@ -39,7 +39,8 @@ Remove, without being asked, anything that is non-public about a participant's b
    capacity, growth goals, dates for targets. (Public list prices are a judgment call: flag them.)
 2. Strategy: expansion plans, locations, competitors by name in a strategic context, investor or funding talks,
    partner or employee matters, hiring and firing, customer disputes.
-3. Matt's own deal numbers and counts (purchase, ARV, rehab, spread, deals closed, income), unless he says keep.
+3. Matt's own deal numbers and counts (purchase, ARV, rehab, spread, deals closed, income), unless he says keep. Real deal
+   figures make the best non-AI Shorts, so list the strongest ones in the plan and ask; never use one unasked.
 4. Third parties: named friends, family, clients, agents, their events, photos, messages, phone numbers, addresses.
 5. Health, relationships, family, where someone lives, money troubles.
 6. Anything on a shared screen: CRM contacts, inboxes, tables with names or addresses, lockbox codes, browser tab
@@ -75,7 +76,9 @@ finished file and must come back with zero real hits. Scan text lines only, not 
    seconds saved, e. flickers inside kept passages (from the shot map) and the fix for each: drop the interjection
    if it is a backchannel ("yeah", "right"); a cut to a nodding listener while the speaker keeps talking is a
    reaction shot and stays; under 1 s, cover it with the next graphic or B-roll. f. Anything the guest asked for on
-   the recording ("send it to me first") goes at the top of the plan as a binding condition.
+   the recording ("send it to me first") goes at the top of the plan as a binding condition. g. **Shorts candidates**:
+   every moment that passes the four filters in `docs/shorts-playbook.md`, with its "1 input → X output" line, 2 titles, the
+   length and the proof to show.
    During a screen share, Zoom's speaker thumbnail (about 480x270 at the right edge) is clean enough to use as a
    picture-in-picture inside the cover cards: crop it with `scripts/shot_map.py`'s face box of the share samples.
 6. **Cut.** Word indices to times; subtract the approved tightening ranges as extra gaps. The body is cut alone
@@ -117,10 +120,13 @@ finished file and must come back with zero real hits. Scan text lines only, not 
     card starts the body as before. Chapter times in the description shift by the cold open's length. Then `loudness.py -I -14 --tp -1`, `check.py --platform youtube` must pass, `verify_transcript.py` must be
     clean, review frames at every graphic and punch with `look.py --at`, copy to `exports/youtube/` with a
     description (chapters from the placement times, music and B-roll credit lines).
-14. **Shorts.** Default style is `reel-style`: invoke that skill for each short. The plain captioned cut is the
-    fallback: 4 to 7 moments, 20 to 75 s, chronological, `scripts/build_short.sh` then `scripts/finish_short.sh`.
+14. **Shorts.** `docs/shorts-playbook.md` decides which moments, titles, length (22 to 40 s, 45 at most) and opening.
+    Default style is `reel-style`: invoke that skill for each short. The plain captioned cut is the fallback:
+    `scripts/build_short.sh` then `scripts/finish_short.sh`. Write `exports/shorts.md`, run `scripts/shorts_check.py --start`,
+    and hand over a one-a-day schedule, never a batch.
     Shorts are cut from the voice-enhanced, colour-matched `pic.mp4` timeline (without the long-form punches).
-15. **Thumbnail.** Three variants from the thumb compositions: a smiling, eyes-open frame per speaker, 2 to 4 words
+15. **Title and thumbnail.** Title: the concrete result first, in first person with a number when there is one, no
+    metaphors. Thumbnail: Three variants from the thumb compositions: a smiling, eyes-open frame per speaker, 2 to 4 words
     of headline, no brand logo unless asked.
 16. **Memory.** Note anything non-obvious about the guest, the recording, or Matt's decisions in the auto-memory.
 

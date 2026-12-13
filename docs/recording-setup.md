@@ -17,6 +17,13 @@ If you can only use one method: **local recording, gallery view on screen, separ
 For the best picture, a remote-studio tool that records each person's camera locally (Riverside, Squadcast and
 similar) gives 1080p or 4K per person; check the current free tier before relying on it.
 
+## Say and show these, so the call yields Shorts (docs/shorts-playbook.md)
+
+- Say the result first, in one sentence with the number: "I made 40 Facebook ads with one Claude prompt." Then explain.
+- Show the output on screen while you say it (the ads, the tool, the comps), with private tabs and names closed.
+- Ask the guest "what did that get you, in numbers?" and "what can we show on screen?". Their answer is often the Short.
+- Keep reactions. A real "no way" right after the result makes the ending.
+
 ## Before you hit record (tell the guest too)
 
 - Sit facing a window or lamp, not with it behind you (Garrett's 13 Nov call: face 30 percent darker than Matt's).

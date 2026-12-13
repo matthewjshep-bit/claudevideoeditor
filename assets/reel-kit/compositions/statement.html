@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script><link rel="stylesheet" href="_reel.css"/>
+<style>#kick{position:absolute;left:0;right:0;top:600px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}</style></head>
+<body><div id="root" data-composition-id="statement" data-width="1080" data-height="1920" data-start="0" data-duration="60" data-composition-variables='[{"id":"theme","type":"string","role":"content","label":"dark or light","default":"dark"},{"id":"lead","type":"string","role":"content","label":"Lead line","default":""},{"id":"emphasis","type":"string","role":"content","label":"Emphasis phrase","default":""},{"id":"accent","type":"string","role":"content","label":"Accent colour","default":"#E5322D"},{"id":"props","type":"string","role":"content","label":"Scene props JSON","default":"{}"}]'>
+<div class="clip" data-start="0" data-duration="60" data-track-index="0"><div id="bg"></div><div id="stage"><div id="kick"></div><div id="text"></div></div></div></div>
+<script src="_reel.js"></script><script>
+var p=P({kicker:""});root.classList.add("statement");var k=document.getElementById("kick");k.textContent=p.kicker;if(p.kicker){slideUp(k,0.05,30);}cinematic(V.lead,V.emphasis,p.kicker?0.3:0.1);
+done("statement");
+</script></body></html>

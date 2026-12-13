@@ -20,8 +20,32 @@ body{width:1080px;height:1920px;font-family:Inter,sans-serif}
 .card{background:var(--surface);border-radius:20px;border:2px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .pill{border-radius:999px;padding:14px 28px;font-weight:700;font-size:30px;display:inline-flex;align-items:center;gap:12px}
 .pill.accent{background:var(--accent);color:#fff}
-.focus{border-color:var(--accent)!important;box-shadow:0 0 0 6px rgba(229,50,45,.18),0 18px 50px rgba(0,0,0,.25)}
+.focus{border-color:var(--accent)!important;box-shadow:0 0 0 6px var(--accent-glow,rgba(229,50,45,.18)),0 18px 50px rgba(0,0,0,.25)}
 .circle{border-radius:50%}
 .num{width:64px;height:64px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;flex:none}
 .num.accent{background:var(--accent);color:#fff}
 .muted{color:var(--muted)}
+
+/* statement scene: one big headline, vertically centred */
+.statement #text{top:660px;height:640px}
+.statement #text .lead{font-size:80px}
+.statement #text .emph{font-size:96px}
+
+/* overlay mode: transparent background over footage, with a scrim for legibility (props.overlay, props.scrim) */
+.overlay #bg{background:none}
+.overlay #bg::before,.overlay #bg::after{display:none}
+.overlay.scrim-left #bg{background:linear-gradient(90deg,rgba(6,12,24,.86) 0%,rgba(6,12,24,.55) 38%,rgba(6,12,24,0) 66%)}
+.overlay.scrim-right #bg{background:linear-gradient(270deg,rgba(6,12,24,.86) 0%,rgba(6,12,24,.5) 45%,rgba(6,12,24,0) 75%)}
+.overlay.scrim-full #bg{background:radial-gradient(ellipse at 50% 50%,rgba(6,12,24,.55) 0%,rgba(6,12,24,.8) 100%)}
+.overlay.scrim-bottom #bg{background:linear-gradient(0deg,rgba(6,12,24,.88) 0%,rgba(6,12,24,.5) 40%,rgba(6,12,24,0) 70%)}
+.overlay.scrim-top #bg{background:linear-gradient(180deg,rgba(6,12,24,.85) 0%,rgba(6,12,24,.45) 35%,rgba(6,12,24,0) 60%)}
+.overlay.scrim-none #bg{background:none}
+.overlay.scrim-soft #bg{background:radial-gradient(ellipse at 50% 50%,rgba(6,12,24,.58) 0%,rgba(6,12,24,.34) 75%)}
+.overlay #text{text-shadow:0 4px 30px rgba(0,0,0,.55)}
+
+/* no single word left alone on a title line */
+#text .lead,#text .emph{text-wrap:balance}
+
+/* caption zone (props.capzone): text and visual move up so a caption line fits at y 1200 to 1270, above the speaker's head */
+.capzone #text{top:130px;height:370px}
+.capzone #center{top:500px;transform:scale(.83);transform-origin:50% 0}

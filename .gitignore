@@ -18,3 +18,8 @@ node_modules/
 # Secrets never live here (Pexels key goes in ~/.config/pexels/key)
 .env*
 *.key
+
+# licensed stock footage: never redistribute raw clips in the public repo
+assets/broll/pexels/
+assets/broll/pixabay/
+assets/broll/.cache/

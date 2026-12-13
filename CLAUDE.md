@@ -39,12 +39,15 @@ talking-head grammar by `.claude/skills/reel-style/SKILL.md` (scene library in `
    under speech. Never use music without a license line.
 5. **Master export (ffmpeg-skill).** Composite overlays over the cut, loudness -14 LUFS, `export.py --preset youtube`,
    then `check.py --platform youtube`. Output to `projects/<slug>/exports/youtube/`.
-6. **Shorts.** From the same MakeMyClip timeline, read the transcript, propose 3 to 5 moments of 20 to 60 s with a
-   one-line hook each, wait for approval, then `clip timeline short` per moment (9:16, captions, -14 LUFS).
-   Finish with ffmpeg-skill `render.py --template shorts,reels,tiktok` into `projects/<slug>/exports/<platform>/`.
+6. **Shorts.** Follow `docs/shorts-playbook.md` (rules from the Dec 2026 audit). Read the transcript, propose the 2 to 5
+   moments that pass its four filters, 22 to 40 s, each with 2 titles and the proof to show, wait for approval, then `clip timeline short` per moment (9:16, captions, -14 LUFS).
+   Finish with ffmpeg-skill `render.py --template shorts` into `projects/<slug>/exports/shorts/`: one vertical file per
+   short, used as-is on YouTube Shorts, Instagram Reels and TikTok. No separate per-platform versions.
 
 ## Rules
 
+- Every Short: 45 s at most, a face plus the full headline on frame 1 (faceless series: readable footage plus the
+  headline), proof by second 10, captions on, no hashtags in the title, one posted per day. Run `scripts/shorts_check.py`.
 - Propose, then wait for approval, before any render longer than a preview.
 - Value only, chronological: score passages 0 to 3, keep the 3s (see the skill). A 40-minute call becomes about 15 minutes.
 - Text never covers a face: run `scripts/face_map.py` and `scripts/overlay_check.py` on the punched picture; zero overlap or move the graphic.
@@ -64,7 +67,7 @@ raw/                 source recordings (read-only)
 assets/broll/        own clips + licensed stock, SOURCES.md
 assets/music/        licensed tracks, LICENSES.md
 assets/brand/        fonts, colours, logo, lower-third template
-projects/<slug>/     transcript/ edit/ graphics/ exports/{youtube,shorts,reels,tiktok}/
+projects/<slug>/     transcript/ edit/ graphics/ exports/{youtube,shorts}/
 docs/                research and notes
 scripts/env.sh       PATH + env for the toolchain
 ```

@@ -1,0 +1,53 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:transparent}
+body{width:1920px;height:1080px;font-family:Inter,sans-serif}
+#root{position:absolute;inset:0;overflow:hidden;color:var(--ink)}
+.clip{position:absolute;inset:0}
+:root{--accent:#E5322D}
+.dark{--bg:#161616;--surface:#232323;--ink:#F2F0EB;--muted:rgba(242,240,235,.55);--line:rgba(242,240,235,.14)}
+.light{--bg:#F4F2ED;--surface:#FFFFFF;--ink:#1A1A1A;--muted:rgba(26,26,26,.5);--line:rgba(26,26,26,.12)}
+#bg{position:absolute;inset:0;background:var(--bg)}
+.dark #bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px);background-size:28px 28px}
+.dark #bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%)}
+.light #bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:120px 120px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 20%,rgba(0,0,0,1) 85%);mask-image:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 20%,rgba(0,0,0,1) 85%)}
+#stage{position:absolute;inset:0;transform-origin:50% 50%}
+#text{position:absolute;left:120px;width:760px;top:120px;height:760px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;letter-spacing:-.02em;line-height:1.12}
+#text .lead{font-size:62px;font-weight:600}
+#text .emph{font-size:72px;font-weight:800;position:relative;display:inline-block;margin-top:6px}
+#text .w{display:inline-block;will-change:transform,opacity,filter;margin:0 .24em 0 0}
+#text .ul{position:absolute;left:2%;bottom:-6px;height:9px;width:96%;background:var(--accent);border-radius:5px;transform-origin:0 50%}
+#center{position:absolute;left:940px;width:900px;top:100px;height:820px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--surface);border-radius:20px;border:2px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.pill{border-radius:999px;padding:14px 28px;font-weight:700;font-size:30px;display:inline-flex;align-items:center;gap:12px}
+.pill.accent{background:var(--accent);color:#fff}
+.focus{border-color:var(--accent)!important;box-shadow:0 0 0 6px var(--accent-glow,rgba(229,50,45,.18)),0 18px 50px rgba(0,0,0,.25)}
+.circle{border-radius:50%}
+.num{width:64px;height:64px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;flex:none}
+.num.accent{background:var(--accent);color:#fff}
+.muted{color:var(--muted)}
+
+/* statement scene: one big centred headline */
+.statement #text{left:160px;width:1600px;top:140px;height:760px;align-items:center;text-align:center}
+.statement #text .lead{font-size:76px}
+.statement #text .emph{font-size:104px}
+.statement #text .w{margin:0 .12em}
+
+/* overlay mode: transparent background over footage, with a scrim for legibility (props.overlay, props.scrim) */
+.overlay #bg{background:none}
+.overlay #bg::before,.overlay #bg::after{display:none}
+.overlay.scrim-left #bg{background:linear-gradient(90deg,rgba(6,12,24,.86) 0%,rgba(6,12,24,.55) 38%,rgba(6,12,24,0) 66%)}
+.overlay.scrim-right #bg{background:linear-gradient(270deg,rgba(6,12,24,.86) 0%,rgba(6,12,24,.5) 45%,rgba(6,12,24,0) 75%)}
+.overlay.scrim-full #bg{background:radial-gradient(ellipse at 50% 50%,rgba(6,12,24,.55) 0%,rgba(6,12,24,.8) 100%)}
+.overlay.scrim-bottom #bg{background:linear-gradient(0deg,rgba(6,12,24,.88) 0%,rgba(6,12,24,.5) 40%,rgba(6,12,24,0) 70%)}
+.overlay.scrim-top #bg{background:linear-gradient(180deg,rgba(6,12,24,.85) 0%,rgba(6,12,24,.45) 35%,rgba(6,12,24,0) 60%)}
+.overlay.scrim-none #bg{background:none}
+.overlay.scrim-soft #bg{background:radial-gradient(ellipse at 50% 50%,rgba(6,12,24,.58) 0%,rgba(6,12,24,.34) 75%)}
+.overlay #text{text-shadow:0 4px 30px rgba(0,0,0,.55)}
+
+/* words scene: kinetic text, lower-left over footage */
+.words #text{left:120px;width:1200px;top:360px;height:480px;align-items:flex-start;justify-content:flex-end;text-align:left}
+.words #text .lead{font-size:58px}
+.words #text .emph{font-size:96px}
+
+/* no single word left alone on a title line */
+#text .lead,#text .emph{text-wrap:balance}

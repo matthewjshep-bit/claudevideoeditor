@@ -1,11 +1,12 @@
 # Design rules (the five fundamentals, as implemented in assets/reel-kit)
 
-1. **Layout, three zones, 1080x1920.** Text 150 to 570; visual 560 to 1380; speaker 1260 to 1920 (face at about
-   1350 to 1600). Side padding 80. `aroll` breaks the layout on purpose: full-frame face with optional top text
+1. **Layout, three zones, 1080x1920.** Text 130 to 500; visual 500 to 1180; captions 1200 to 1270;
+   speaker 1260 to 1920 (cap at about 1290, face 1360 to 1750). With captions off: text 150 to 570, visual 560 to 1380. Side padding 80. `aroll` breaks the layout on purpose: full-frame face with optional top text
    over a gradient; consecutive `aroll` scenes alternate a 1.0 and 1.12 punch-in.
 2. **Cinematic text.** One sans (Inter). 1 or 2 lead lines at weight 600 and 74 px, then the emphasis phrase at
    weight 800 and 82 px with a 9 px rounded accent underline that draws left to right. Centred, letter-spacing
-   -0.02em, line-height 1.12. Words pop in with a 0.1 s stagger, rising 24 px and un-blurring.
+   -0.02em, line-height 1.12. Words pop in with a 0.1 s stagger, rising 24 px and un-blurring,
+   except the opening headline, which is complete on frame 1.
 3. **Colour.** Dark: bg #161616, surface #232323, ink #F2F0EB. Light: bg #F4F2ED, surface #FFFFFF, ink #1A1A1A.
    Muted is ink at 50 to 55 percent. Accent #E5322D (the plan's `accent` can change it; the brand gold #c9a227
    is allowed when Matt wants Shep Flips colours). **One accent object per scene.**

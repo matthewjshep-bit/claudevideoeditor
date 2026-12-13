@@ -2,3 +2,4 @@
 - [Video editor stack decision](claude-video-editor-stack.md) — MakeMyClip + HyperFrames + ffmpeg-skill chosen 2026-11-30, with rejected alternatives
 - [Reel-style skill](reel-style-skill.md) — cinematic talking-head shorts grammar from the Kallaway breakdown, built 2026-12-01
 - [Picture and sound stage](picture-sound-stage.md) — long-form polish scripts added 2026-12-03, gotchas
+- [Shorts performance rules](shorts-performance-rules.md) — 2026-12 audit: 22 to 40 s, face + headline on frame 1, number in the title, one a day

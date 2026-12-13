@@ -5,7 +5,8 @@ Numbers: about 28 percent `aroll`, 72 percent animation. A new element or a new 
 
 | Part | Purpose | Scenes |
 |---|---|---|
-| Hook, 0 to 3 s | show the whole promise visually | listicle or pipeline (the framework), users (the audience), graph (the result) |
+| Hook, 0 to 3 s | a face plus the whole promise as text, on frame 1 | `aroll` with the headline |
+| Proof, by second 10 | show the result is real | card (the real thing), graph (the number), prompt, pipeline (the stack) |
 | Transitional statements | reset attention, mark a chapter | `aroll` with text (snap back to the face) |
 | Explanations | make the abstract concrete | pipeline, users, card |
 | Proof | credibility | card (a real document or screenshot), graph, prompt |

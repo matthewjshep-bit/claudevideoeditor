@@ -14,4 +14,6 @@ Speaker cutout via `npx hyperframes remove-background` (CoreML, ~0.1 s/frame). D
 
 **Why:** Matt judged the first episode's plain captioned shorts as fluff-heavy and wants the retention-oriented style for every future short.
 
+**Update 2026-12-12:** length, opening and captions now follow [[shorts-performance-rules]] (captions on by default).
+
 **How to apply:** For shorts, use reel-style (episode-edit step 11 points to it). Keep the accent red unless Matt asks for brand gold. The Remotion source in the Abiraj128 PR has no licence; we re-implemented, never copy it. See [[michael-henry-episode-pipeline]].

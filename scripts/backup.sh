@@ -7,7 +7,7 @@ set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS="editor ffmpeg-skill hyperframes hyperframes-cli hyperframes-registry media-use reverse-any-video style-sampling"
 MEMDIR="$HOME/.claude/projects/$(echo "$ROOT" | sed 's#[/.]#-#g')/memory"
-MEMORY_PUBLIC="mac-user-local-toolchain claude-video-editor-stack reel-style-skill picture-sound-stage"
+MEMORY_PUBLIC="mac-user-local-toolchain claude-video-editor-stack reel-style-skill picture-sound-stage shorts-performance-rules"
 
 mkdir -p "$ROOT/vendor/skills" "$ROOT/vendor/memory"
 for s in $SKILLS; do
@@ -27,3 +27,6 @@ if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
 git commit -q -m "${1:-Backup $(date '+%Y-%m-%d %H:%M')}"
 git push -q origin main
 echo "Pushed $(git rev-parse --short HEAD)."
+# Files kept off the public repo on purpose are listed in .git/info/exclude (local only): say so on every backup.
+HELD="$(grep -v "^#" .git/info/exclude 2>/dev/null | grep . || true)"
+[ -z "$HELD" ] || printf "NOT backed up (held back, only on this machine):\n%s\n" "$HELD"

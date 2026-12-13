@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script><link rel="stylesheet" href="_reel.css"/>
+<style>#f{width:900px;padding:60px 56px 64px 78px;position:relative;transform:rotate(-1deg)}#bar{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--accent);border-radius:20px 0 0 20px;transform-origin:50% 0}#tag{display:inline-block;font-size:32px;font-weight:700;letter-spacing:.02em;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:8px 20px;margin-bottom:28px}#hd{font-size:62px;font-weight:800;line-height:1.12;letter-spacing:-.01em}#bd{font-size:42px;line-height:1.4;margin-top:24px;color:var(--muted)}#hd .w{display:inline-block;margin-right:.24em}</style></head>
+<body><div id="root" data-composition-id="fact" data-width="1080" data-height="1920" data-start="0" data-duration="60" data-composition-variables='[{"id":"theme","type":"string","role":"content","label":"dark or light","default":"dark"},{"id":"lead","type":"string","role":"content","label":"Lead line","default":""},{"id":"emphasis","type":"string","role":"content","label":"Emphasis phrase","default":""},{"id":"accent","type":"string","role":"content","label":"Accent colour","default":"#E5322D"},{"id":"props","type":"string","role":"content","label":"Scene props JSON","default":"{}"}]'>
+<div class="clip" data-start="0" data-duration="60" data-track-index="0"><div id="bg"></div><div id="stage"><div id="text"></div><div id="center"><div id="f" class="card"><div id="bar"></div><div id="tag"></div><div id="hd"></div><div id="bd"></div></div></div></div></div></div>
+<script src="_reel.js"></script><script>
+var p=P({tag:"",headline:"",body:""});var f=document.getElementById("f");var tag=document.getElementById("tag");if(p.tag){tag.textContent=p.tag;}else{tag.style.display="none";}document.getElementById("bd").textContent=p.body;
+slideUp(f,0.25,80);gsap.set("#bar",{scaleY:0});tl.to("#bar",{scaleY:1,duration:.4,ease:"power2.out"},0.5);if(p.tag)pop(tag,0.6);
+var hw=words(document.getElementById("hd"),p.headline);gsap.set(hw,{opacity:0,y:16});hw.forEach(function(w,i){tl.to(w,{opacity:1,y:0,duration:.18,ease:"power3.out"},0.8+i*0.06);});
+gsap.set("#bd",{opacity:0,y:12});tl.to("#bd",{opacity:1,y:0,duration:.4,ease:"power2.out"},0.9+hw.length*0.06+0.2);
+cinematic(V.lead,V.emphasis,0.1);
+done("fact");
+</script></body></html>
