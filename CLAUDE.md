@@ -51,7 +51,8 @@ talking-head grammar by `.claude/skills/reel-style/SKILL.md` (scene library in `
 - Propose, then wait for approval, before any render longer than a preview.
 - Value only, chronological: score passages 0 to 3, keep the 3s (see the skill). A 40-minute call becomes about 15 minutes.
 - Text never covers a face: run `scripts/face_map.py` and `scripts/overlay_check.py` on the punched picture; zero overlap or move the graphic.
-- Something changes on screen every 15 to 25 s; no Zoom name labels or black phone bars in a master.
+- Long-form is footage-led, not a slideshow: 30 to 40% B-roll cast by eye, no hold over 10 s, numbers over footage;
+  `scripts/pacing_check.py` must pass (interview grammar in the episode-edit skill). No Zoom name labels or black phone bars in a master.
 - Music is a continuous licensed bed, 9 to 12 dB under speech, measured after the render.
 - Re-transcribe the delivered master with `scripts/verify_transcript.py` against `edit/banned_terms.txt` before export.
 - Probe before you cut; verify after you render (duration, frame size, loudness). Report measured values.

@@ -32,6 +32,7 @@ seg=f'{out}/seg.mp4'; ff('-ss',f'{T0:.3f}','-to',f'{T1:.3f}','-i',raw,'-an','-c:
 sh([PY,'-I',f'{SCRIPTS}/face_map.py',seg,f'{out}/faces.json','--fps','2'])
 fm=json.load(open(f'{out}/faces.json')); cx=[f['x']+f['w']/2 for o in fm for f in o['faces']]
 CX=sum(cx)/len(cx) if cx else plan.get('focus_x',0.5)
+chins=sorted(f['y']+f['h'] for o in fm for f in o['faces']); CHIN=min(1.0,chins[int(len(chins)*.95)]) if chins else 0.8   # low end of the chin, for punches and captions
 # speaker fade mask for the fallback (no matte)
 mask=f'{out}/mask.png'; ff('-f','lavfi','-i','color=c=white:s=1080x864:d=1,format=gray','-vf',"geq=lum='if(lt(Y,220),255*Y/220,255)'",'-frames:v','1',mask)
 parts=[]; cues=[]
@@ -39,13 +40,19 @@ for i,s in enumerate(sc):
     d=s['to']-s['from']; name=f'{out}/scene{i:02d}'; typ=s['type']
     lead=s.get('lead',''); emph=s.get('emphasis','')
     if typ=='aroll':
-        punch=1.12 if (sum(1 for x in sc[:i] if x['type']=='aroll')%2==1) else 1.0
-        w=int(608/punch); x=int(max(0,min(1920-w, CX*1920-w/2)))
+        punch=plan.get('punch',1.06) if (sum(1 for x in sc[:i] if x['type']=='aroll')%2==1) else 1.0
+        w=int(608/punch)//2*2; h=int(1080/punch)//2*2; x=int(max(0,min(1920-w, CX*1920-w/2))); y=int(min(1080-h,CHIN*(1080-h)))   # same ratio in both directions; the chin stays put
         base=f'{name}_base.mp4'
-        ff('-ss',f"{s['from']:.3f}",'-to',f"{s['to']:.3f}",'-i',raw,'-an','-vf',f'crop={w}:1080:{x}:0,scale=1080:1920,fps={fps}','-c:v','libx264','-crf','17','-preset','fast',base)
+        fit=plan.get('aroll_fit')   # {"scale":0.8,"y":190}: a speaker who sits close to the camera, shown smaller over a blurred fill, so headline and captions clear the face
+        if fit:
+            fh=int(1920*fit['scale'])//2*2; fw=int(608/fit['scale'])//2*2; fx=int(max(0,min(1920-fw,CX*1920-fw/2))); fy=fit['y']; fm_=f'{out}/fitmask.png'
+            ff('-f','lavfi','-i',f'color=c=white:s=1080x{fh}:d=1,format=gray','-vf',f"geq=lum='255*min(1,min(Y/90,({fh}-Y)/110))'",'-frames:v','1',fm_)
+            ff('-ss',f"{s['from']:.3f}",'-to',f"{s['to']:.3f}",'-i',raw,'-loop','1','-i',fm_,'-an','-filter_complex',f'[0:v]crop={fw}:1080:{fx}:0,fps={fps},split[a][b];[a]scale=1080:1920,gblur=sigma=50,eq=brightness=-0.12[bg];[b]scale=1080:{fh},format=rgba[f];[1:v]format=gray[m];[f][m]alphamerge[fg];[bg][fg]overlay=0:{fy}:shortest=1,format=yuv420p','-c:v','libx264','-crf','17','-preset','fast',base)
+        else:
+            ff('-ss',f"{s['from']:.3f}",'-to',f"{s['to']:.3f}",'-i',raw,'-an','-vf',f'crop={w}:{h}:{x}:{y},scale=1080:1920,fps={fps}','-c:v','libx264','-crf','17','-preset','fast',base)
         if lead or emph:
             ov=f'{name}_text.mov'
-            subprocess.run(['npx','hyperframes','render','-c','compositions/aroll-text.html','--format','mov','--end',f'{d:.3f}','--fps',str(fps),'-o',os.path.abspath(ov),'--quiet','--variables',json.dumps({'lead':lead,'emphasis':emph,'accent':accent,'props':json.dumps({'instant':i==0})})],cwd=KIT,check=True,capture_output=True)
+            subprocess.run(['npx','hyperframes','render','-c','compositions/aroll-text.html','--format','mov','--end',f'{d:.3f}','--fps',str(fps),'-o',os.path.abspath(ov),'--quiet','--variables',json.dumps({'lead':lead,'emphasis':emph,'accent':accent,'props':json.dumps(dict({'instant':i==0},**({'shade':plan['shade']} if plan.get('shade') else {})))})],cwd=KIT,check=True,capture_output=True)
             ff('-i',base,'-i',ov,'-filter_complex','[1:v]format=rgba[t];[0:v][t]overlay=0:0:eof_action=pass,format=yuv420p','-c:v','libx264','-crf','17','-preset','fast',f'{name}.mp4')
         else: shutil.copy(base,f'{name}.mp4')
         cues.append((s['from']-T0,'snap.wav',0.45))
@@ -82,11 +89,17 @@ if captions:
     import words as W_
     v16=f'{out}/voice16k.wav'; ff('-i',voice,'-ar','16000','-ac','1',v16)
     sh(['whisper-cli','-m',os.path.expanduser('~/models/ggml-small.en.bin'),'-f',v16,'-ml','1','-sow','-oj','-of',f'{out}/voice16k','-np','--prompt',plan.get('caption_prompt','Claude Code, GoHighLevel, Runware, Hormozi, Shep Flips.')])
-    ws=W_.load(f'{out}/voice16k.json'); fixes=plan.get('caption_fixes',{})
+    ws=[w for w in W_.load(f'{out}/voice16k.json') if re.search(r'\w',w['w'])]; fixes=plan.get('caption_fixes',{})
     for w in ws:
         for a_,b_ in fixes.items(): w['w']=re.sub(rf'\b{re.escape(a_)}\b',b_,w['w'])
+    for a_,b_ in plan.get('caption_phrases',{}).items():   # misheard phrases: the replacement words share the span evenly
+        key=[re.sub(r"[^\w%$']",'',x.lower()) for x in a_.split()]; toks=[re.sub(r"[^\w%$']",'',w['w'].lower()) for w in ws]
+        for i in range(len(ws)-len(key),-1,-1):
+            if toks[i:i+len(key)]==key:
+                t0,t1,nw=ws[i]['s'],ws[i+len(key)-1]['e'],b_.split(); st=(t1-t0)/len(nw)
+                ws[i:i+len(key)]=[dict(ws[i],w=x,s=t0+k*st,e=t0+(k+1)*st) for k,x in enumerate(nw)]
     def scene_at(t): return next((s for s in reversed(sc) if s['from']-T0<=t+0.05),sc[0])
-    ya,yb=plan.get('caption_y',[1620,1235])   # face scenes, animation scenes
+    ya,yb=plan.get('caption_y',[max(1620,min(1740,int(CHIN*1920)+50)),1235])   # face scenes, animation scenes
     ass=f'{out}/captions.ass'
     gs=write_ass(ws,ass,lambda t: ya if scene_at(t)['type']=='aroll' else yb,breaks=[s['from']-T0 for s in sc[1:]])
     open(f'{out}/captions.txt','w').write('\n'.join(' '.join(w['w'] for w in g) for g in gs)+'\n')

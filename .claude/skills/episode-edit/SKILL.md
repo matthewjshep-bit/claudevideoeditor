@@ -106,9 +106,29 @@ finished file and must come back with zero real hits. Scan text lines only, not 
     explainer panels where the speaker lists steps, cover cards over unsafe screen shares, an outro. B-roll:
     `scripts/pexels_fetch.py "<query>" --n 3` or `--shotlist edit/broll_shots.json`; it logs each clip in
     `assets/broll/SOURCES.md`. Prefer places, objects and hands over identifiable people.
-    **Pacing target:** something changes on screen every 15 to 25 s (a switch, punch, graphic or B-roll), and every
-    2 to 3 minutes a faster burst (two or three changes inside 10 s). `punch_plan.py` covers the camera side;
-    count the rest in the placement before rendering.
+    **Interview grammar (required).** Matt judged the 16 Dec 2026 episode "more like a slideshow": 8% B-roll, ledger
+    panels sitting on a static webcam for 47% of the runtime, holds up to 24 s. The WA Home Answers series
+    (`.claude/skills/faceless-series`, "Cinematic grammar"; `docs/research-retention-benchmarks.md`) is the model:
+    - **B-roll first.** 30 to 40% of the runtime is footage with the speaker as voice-over. Lay it in runs of 2 to 4
+      shots, 2 to 4 s each, cut on the word that names the thing, literally matching what is said (a "$30 lead" = a
+      phone lighting up with a notification, not a generic office). Every story, process and number goes over footage.
+      Come back to the face for opinions, reactions, jokes and the payoff line.
+    - **Graphics ride on footage.** Numbers and steps go in a panel over B-roll (scrim on the panel side) or a
+      full-frame insert of 3 to 8 s. Panels over a plain webcam: 20% of runtime at most.
+    - **No hold over 10 s.** When a face is on screen for longer, alternate punch-in / punch-out. Keep punches under
+      panels (the face map runs after punches anyway); never drop punches just because a graphic is there.
+    - **One look on footage:** the `GRADE` filter from `scripts/build_faceless.py` (navy shadows, warm highlights,
+      vignette, grain) on every B-roll shot, a slow push-in or drift on each, a whip blur plus whoosh on a run's first cut.
+    - **Sound:** whoosh into each B-roll run, a hit on chapter cards, a music change per chapter or two.
+    - **Cold open in footage:** the cold-open line plays over B-roll that shows it, then the face for the payoff.
+    - **Cast every shot by eye, never the first hit.** Write `edit/broll_plan.json` in the faceless plan shape
+      (`scenes[].shots[{q, at}]`, one scene per run, queries as `|` tag variants) and use `scripts/broll_cast.py
+      sheets` / `pick` (Pixabay). Log every clip in `assets/broll/SOURCES.md`, no repeats in an episode; hands,
+      places and objects for money-trouble lines. Pixabay file names often lie (a "call-center" clip was climbers):
+      look at the frames.
+    - **Check before rendering:** `scripts/pacing_check.py edit/placement.json edit/shotmap.json --punch
+      edit/punch.json` must PASS (B-roll + full-frame >= 30%, median change <= 5 s, longest hold <= 10 s, panels on
+      webcam <= 20%). Then render the first ~90 s as a preview and get Matt's OK before the full composite.
 11. **Composite** in one pass: `scripts/composite.py pic.mp4 placement.json renders master.mp4 --bed <tracks...>
     --bed-db -2 --duck-db 6`, then chrome masks in a second pass if a safe screen window exists.
 12. **Music** is a continuous bed, not an intro sting. Licensed tracks only (`assets/music/LICENSES.md`); YouTube
@@ -137,7 +157,7 @@ finished file and must come back with zero real hits. Scan text lines only, not 
 - Nothing from the sensitivity list survives: verified by re-transcription.
 - Chronological order (plus one cold-open copy), value only, boundaries on sentence edges, CRF 17 to 18 per pass.
 - No Zoom name labels, black phone bars or uncorrected camera mismatch in the delivered master.
-- Nothing on screen holds unchanged for more than about 25 s on camera.
+- B-roll for 30 to 40% of the runtime, nothing on screen unchanged for more than 10 s: `scripts/pacing_check.py` passes.
 - Shell gotchas: zsh does not word-split `$var`; pass lists through Python or `${=var}`. Never `set -- $M`.
 
 References: `references/picture-and-sound.md` (the new stage: what each script decides and how to tune it),

@@ -16,6 +16,7 @@
 | `selector` | option rows with radio circles; a cursor moves to the choice, which gets the accent | `options[], select, selectAt` | options, choices, "pick one" |
 | `roadmap` | a vertical track that fills down past step cards; reached dots turn accent | `steps[], reached, dur` | journeys, story arcs, processes over time |
 | `calendar` | a month grid (or `unit: months`); marked cells turn accent in sequence | `month, days, unit, mark[] or "all", stepDur` | consistency, schedules, deadlines |
+| `calc` | a running sum: label and amount per row, each landing on its spoken number, `total` row in accent (one per scene) | `rows[{l,a,t,total}]` | deal math, offers, what something costs, before and after |
 
 Planned next: `orbit` and `rings` (avatars around a centre),
 `brain` (glowing centre with orbiting icons), `illustration` (bullseye, road, stairs), `profile` (a social profile

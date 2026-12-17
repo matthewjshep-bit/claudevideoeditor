@@ -23,3 +23,6 @@ node_modules/
 assets/broll/pexels/
 assets/broll/pixabay/
 assets/broll/.cache/
+
+# stills cut from licensed stock (Pixabay 51592): keep local, like the raw clips
+assets/reel-kit/assets/falling-money.png
